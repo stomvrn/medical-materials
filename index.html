@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Сообщество · доказательный фундамент</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0e15;--p:#121924;--p2:#18212f;--ln:#243040;--tx:#e8eef5;--mu:#93a1b1;
+  --ac:#4cc2ff;--ac2:#8b5cf6;--ac3:#22d3a7;--ok:#3fb950;--wn:#d29922;--er:#f85149;--chip:#1d2836;
+  --mono:ui-monospace,Menlo,Consolas,monospace;--grad:linear-gradient(120deg,#4cc2ff,#8b5cf6 55%,#22d3a7)}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.6;
+  color:var(--tx);background:var(--bg);background-image:radial-gradient(1000px 500px at 10% -8%,rgba(76,194,255,.09),transparent 60%)}
+h1,h2,h3,h4{line-height:1.25}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:11px 20px;background:rgba(12,18,26,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--grad);color:#04121f;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(76,194,255,.35)}
+.brand-title{font-weight:700;font-size:15px}
+.brand-sub{font-family:var(--mono);font-size:11px;color:var(--mu)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-size:12.5px;padding:6px 10px;border-radius:8px;color:var(--mu);border:1px solid transparent}
+nav a:hover{color:var(--tx);background:var(--p2);border-color:var(--ln);text-decoration:none}
+main{max-width:1000px;margin:0 auto;padding:22px 20px 70px}
+.cover{border-radius:18px;padding:40px 34px;background:linear-gradient(135deg,rgba(76,194,255,.14),rgba(139,92,246,.12) 60%,rgba(34,211,167,.10));border:1px solid var(--ln);position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 200px at 92% 8%,rgba(139,92,246,.25),transparent 70%);pointer-events:none}
+.cover .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac3);margin-bottom:12px;position:relative}
+.cover h1{font-size:31px;margin-bottom:14px;position:relative;letter-spacing:-.02em}
+.cover h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover p{font-size:15.5px;color:#c3cfdb;max-width:680px;position:relative}
+.cover .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font:12px var(--mono);color:var(--mu);position:relative}
+section{margin-top:44px;scroll-margin-top:80px}
+.sh .idx{font-family:var(--mono);font-size:12px;color:var(--ac);letter-spacing:.1em}
+.sh h2{font-size:22px;margin:2px 0 6px;letter-spacing:-.01em}
+.sh .lead{color:var(--mu);font-size:13.5px;max-width:730px;margin-bottom:16px}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--p2),var(--p));border:1px solid var(--ln);border-radius:13px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;transition:.18s}
+.card:hover{border-color:rgba(76,194,255,.5);transform:translateY(-2px)}
+.card h3{font-size:14.5px}
+.card p{font-size:13px;color:var(--mu);line-height:1.55}
+.card .src{font-size:11.5px;color:#7f8fa0;font-style:italic}
+.chip{font-size:10.5px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--mu);border:1px solid var(--ln);white-space:nowrap;display:inline-block}
+.chip.ok{color:#04121f;background:var(--ok);border-color:var(--ok);font-weight:600}
+.chip.gold{color:#04121f;background:linear-gradient(120deg,#f5d76e,#d29922);border:0;font-weight:700}
+.chip.warn{color:#04121f;background:var(--wn);border-color:var(--wn);font-weight:600}
+.card .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:9px;border-top:1px dashed var(--ln)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+pre{background:#070b10;border:1px solid var(--ln);border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 var(--mono);color:#cfe0ef;margin:10px 0 0}
+.post{background:#070b10;border:1px solid var(--ln);border-left:4px solid var(--ac3);border-radius:10px;padding:14px;font-size:13.5px;white-space:pre-wrap;margin:12px 0;line-height:1.55}
+.post .pl{font-family:var(--mono);font-size:10.5px;color:var(--ac);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;display:block}
+.rules{list-style:none;counter-reset:r}
+.rules li{position:relative;padding:10px 0 10px 38px;border-bottom:1px solid var(--ln);font-size:13.7px}
+.rules li:last-child{border-bottom:0}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:7px;background:var(--chip);color:var(--ac);font-size:12px;font-weight:700;display:grid;place-items:center;border:1px solid var(--ln)}
+.notice{background:rgba(210,153,34,.1);border:1px solid rgba(210,153,34,.4);border-radius:11px;padding:13px 16px;font-size:12.5px;color:#f0d9a0;margin-top:16px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.flow .n{background:var(--p2);border:1px solid var(--ln);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:600}
+.flow .a{color:var(--ac)}
+kbd{font-family:var(--mono);background:var(--chip);border:1px solid var(--ln);border-radius:5px;padding:1px 6px;font-size:12px;color:var(--ac3)}
+footer{max-width:1000px;margin:0 auto;padding:26px 20px 60px;color:var(--mu);font-size:12px;border-top:1px solid var(--ln)}
+@media print{
+  .topbar,nav{display:none}body{background:#fff;color:#111;background-image:none}
+  .cover,.panel,.card,.notice{break-inside:avoid;border-color:#ccc}
+  *{color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  pre,.post{background:#f5f5f5;color:#111;border-color:#ccc}
+  section{margin-top:24px}
+}
+
+@media(max-width:640px){
+  main{padding:16px 14px 50px}
+  .topbar{padding:10px 14px}
+  .brand-title{font-size:14px}
+  nav a{font-size:12px;padding:6px 8px}
+  .cover{padding:26px 20px}
+  .cover h1{font-size:23px}
+  .cover .meta{font-size:11px;gap:10px}
+  section{margin-top:32px}
+  .sh h2{font-size:19px}
+  .panel{padding:15px}
+  .card{padding:14px}
+  .grid{grid-template-columns:1fr}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:12.5px}
+  th,td{padding:8px 9px}
+  pre,.post{font-size:12px}
+  .rules li{padding:9px 0 9px 34px;font-size:13px}
+}
+@media(max-width:380px){
+  .cover h1{font-size:20px}
+  .cover{padding:22px 16px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">V</div>
+    <div><div class="brand-title">VanXo · Документ для запуска</div><div class="brand-sub">всё в одном · готово к публикации</div></div>
+  </div>
+  <nav>
+    <a href="#goal">Цель</a><a href="#core">Фундамент</a><a href="#layers">Слои</a>
+    <a href="#news">Актуальное</a><a href="#laws">Нормы</a><a href="#howto">Проверка</a><a href="#posts">Посты</a>
+    <a href="#plan">План</a><a href="#launch">Запуск</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="cover">
+  <div class="k">мастер-документ · к запуску готов</div>
+  <h1>Единый документ: <span class="g">фундамент, правила и запуск</span></h1>
+  <p>Всё, что нужно для старта сообщества, в одном месте: семь доказанных фактов с источниками, слои системы, сверенные нормы, инструкция для нейросети, готовые посты, план на 24 часа и чек-лист. Только факты и выводы из них — без призывов и поучений.</p>
+  <div class="meta"><span>Обновлено: 18.12.2026</span><span>Версия: launch-1.0</span><span>Формат: один файл, офлайн</span></div>
+</div>
+
+<section id="goal">
+  <div class="sh"><div class="idx">01</div><h2>Цель и принцип</h2>
+  <p class="lead">На чём стоит запуск.</p></div>
+  <div class="panel">
+    <p style="font-size:14.5px;margin-bottom:10px"><b>Цель.</b> Показать доказательства пользы нейросетей и ИИ так, чтобы человек принял их своим способом: проследил факт до первоисточника и сделал вывод сам.</p>
+    <p style="font-size:14.5px;color:var(--mu)"><b>Принцип.</b> Факт с источником → вывод из факта → понимание → осознанный выбор человека. Ничего не навязывается: ни призывов, ни повелительных форм, ни поучений. Где оснований нет — так и помечено: догадка.</p>
+  </div>
+</section>
+
+<section id="core">
+  <div class="sh"><div class="idx">02</div><h2>Фундамент: семь доказанных фактов</h2>
+  <p class="lead">Ядро, которое не изменится через пять лет. У каждого — источник, год, статус и DOI.</p></div>
+  <div class="grid">
+    <article class="card"><h3>1 · Структура белков</h3><p>AlphaFold, ~200 млн белков, слепой тест CASP14. Нобелевская премия по химии 2024.</p><div class="src"><a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/">nobelprize.org</a> · DOI <a href="https://doi.org/10.1038/s41586-021-03819-2">10.1038/s41586-021-03819-2</a></div><div class="m"><span class="chip gold">Нобелевская премия</span></div></article>
+    <article class="card"><h3>2 · Автономная ИИ-диагностика</h3><p>IDx-DR, диабетическая ретинопатия, без участия врача. Допуск FDA, 2018.</p><div class="src"><a href="https://www.aao.org/education/headline/first-ai-screen-diabetic-retinopathy-approved-by-f">aao.org</a> · DOI <a href="https://doi.org/10.1038/s41746-018-0048-y">10.1038/s41746-018-0048-y</a></div><div class="m"><span class="chip gold">допуск FDA</span></div></article>
+    <article class="card"><h3>3 · Первый антибиотик из нейросети</h3><p>Халицин, 100+ млн соединений, действует на устойчивые бактерии. Cell, 2020. Доклиническая стадия.</p><div class="src"><a href="https://www.collinslab.mit.edu/antibiotics-ai-project">collinslab.mit.edu</a> · DOI <a href="https://doi.org/10.1016/j.cell.2020.01.021">10.1016/j.cell.2020.01.021</a></div><div class="m"><span class="chip ok">опубликовано</span><span class="chip warn">доклиническая</span></div></article>
+    <article class="card"><h3>4 · ИИ в скрининге рака груди</h3><p>MASAI, 105 934 женщины, +29% выявленных раков, −44% нагрузки. The Lancet.</p><div class="src"><a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500(24)00267-X/fulltext">thelancet.com</a> · рандомизированное испытание</div><div class="m"><span class="chip ok">испытание</span></div></article>
+    <article class="card"><h3>5 · Корень технологии</h3><p>AlexNet, ошибка 15,3% против 26,2%. NeurIPS 2012. С этого началась эра глубокого обучения.</p><div class="src"><a href="https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">papers.nips.cc</a> · NeurIPS 2012</div><div class="m"><span class="chip ok">проверено</span></div></article>
+    <article class="card"><h3>6 · ИИ читает снимки при туберкулёзе</h3><p>Шесть продуктов допущены ВОЗ, июнь 2025. Для людей 15 лет и старше.</p><div class="src"><a href="https://www.who.int/news/item/11-06-2025-who-approves-six-software-products-for-computer-aided-detection-of-tb-on-chest-x-ray">who.int</a> · политика ВОЗ</div><div class="m"><span class="chip gold">политика ВОЗ</span></div></article>
+    <article class="card"><h3>7 · Ранний рак поджелудочной на КТ</h3><p>PANDA, Nature Medicine 2023, AUC 0,986–0,996. До внедрения нужны испытания.</p><div class="src"><a href="https://www.nature.com/articles/s41591-023-02640-w">nature.com</a> · DOI <a href="https://doi.org/10.1038/s41591-023-02640-w">10.1038/s41591-023-02640-w</a></div><div class="m"><span class="chip ok">опубликовано</span><span class="chip warn">до внедрения</span></div></article>
+  </div>
+  <div class="notice">Как читать статусы. «Нобелевская премия» и «допуск FDA/ВОЗ» — высшая степень признания. «Проверено» — подтверждено публикацией. «Доклиническая / до внедрения» — честная пометка: работа ещё не дошла до готового применения.</div>
+</section>
+
+<section id="layers">
+  <div class="sh"><div class="idx">03</div><h2>Слои системы</h2>
+  <p class="lead">Детерминированный низ, генеративный верх. Верх всегда проходит проверку низом.</p></div>
+  <div class="panel">
+    <table>
+      <thead><tr><th>Слой</th><th>Тип</th><th>Что делает</th></tr></thead>
+      <tbody>
+        <tr><td><b>0 · Факты</b></td><td><span class="chip ok">детерминированный</span></td><td>Проверенные утверждения с источником, датой, DOI</td></tr>
+        <tr><td><b>1 · Выводы</b></td><td><span class="chip ok">детерминированный</span></td><td>Следствия, прямо вытекающие из фактов</td></tr>
+        <tr><td><b>2 · Проверка</b></td><td><span class="chip ok">детерминированный</span></td><td>Сверка ссылок, фиксация расхождений, статусы</td></tr>
+        <tr><td><b>3 · ИИ</b></td><td><span class="chip" style="background:var(--ac2);color:#04121f;border-color:var(--ac2);font-weight:600">генеративный</span></td><td>Объяснение, генерация текста, диалог</td></tr>
+        <tr><td><b>4 · Сети</b></td><td><span class="chip">смешанный</span></td><td>Граф связей факт–вывод</td></tr>
+        <tr><td><b>5 · Ресурсы</b></td><td><span class="chip ok">детерминированный</span></td><td>Первоисточники и DOI под рукой</td></tr>
+        <tr><td><b>6 · Соцсети</b></td><td><span class="chip" style="background:var(--ac2);color:#04121f;border-color:var(--ac2);font-weight:600">генеративный</span></td><td>Посты, картинки, платформы</td></tr>
+      </tbody>
+    </table>
+    <div class="flow" style="margin-top:14px">
+      <span class="n">Источник</span><span class="a">→</span><span class="n">Факт</span><span class="a">→</span>
+      <span class="n">Проверка</span><span class="a">→</span><span class="n">Вывод</span><span class="a">→</span>
+      <span class="n">Сеть</span><span class="a">→</span><span class="n">ИИ</span><span class="a">→</span>
+      <span class="n">Пост</span><span class="a">→</span><span class="n">Ссылка</span><span class="a">→</span><span class="n">Источник</span>
+    </div>
+    <p style="font-size:13px;color:var(--mu);margin-top:8px">Главное свойство: сколько бы ни менялся ответ нейросети, читатель всегда может спуститься к факту и источнику. Цикл замкнут.</p>
+  </div>
+</section>
+
+
+<section id="news">
+  <div class="sh"><div class="idx">04</div><h2>Актуальное: декабрь 2026</h2>
+  <p class="lead">Свежие проверенные события. Каждое — со статусом: что уже работает, что в процессе, а где честный предел.</p></div>
+  <div class="grid">
+    <article class="card">
+      <h3>Первое ИИ-разработанное лекарство дошло до III фазы</h3>
+      <p>Кандидат rentosertib (Insilico Medicine) для лечения фиброза лёгких — первое лекарство, полностью спроектированное нейросетью, вошедшее в III фазу. В испытании IIa фазы на 71 пациенте функция лёгких улучшилась на 98,4 мл против снижения на 20,3 мл при плацебо (Nature Medicine).</p>
+      <p style="font-size:12px">III фаза стартовала в июле 2026 в Китае, 320 пациентов. Полного одобрения регулятора пока нет ни у одного ИИ-лекарства. Источники: <a href="https://www.nature.com/articles/s44386-026-00078-x">Nature (обзор TechBio)</a>, <a href="https://www.chemistryworld.com/news/pharmaceuticals-roundup-2026/4024699.article">Chemistry World</a>.</p>
+      <div class="m"><span class="chip ok">опубликовано</span><span class="chip warn">одобрения нет, III фаза</span></div>
+    </article>
+    <article class="card">
+      <h3>Первый допуск FDA для оценки риска рака по 3D-маммографии</h3>
+      <p>2 декабря 2026 система Mammo Risk (DeepHealth) получила допуск FDA 510(k) — первый ИИ, предсказывающий риск рака груди по 3D-маммограмме. Проверена на более чем 65 000 снимков из 10 клиник США. Источник: <a href="https://www.insideprecisionmedicine.com/topics/oncology/first-ai-tool-predicting-breast-cancer-risk-from-3d-mammogram-gets-fda-nod/">Inside Precision Medicine</a>.</p>
+      <div class="m"><span class="chip gold">допуск FDA</span></div>
+    </article>
+    <article class="card">
+      <h3>В России — 61 медизделие с ИИ</h3>
+      <p>К концу 2026 года в России зарегистрировано 61 медицинское изделие с искусственным интеллектом, прошедшее обязательную регистрацию Росздравнадзора. Источник: <a href="https://argumenti.ru/society/medicina-ii-delaet-bolee-tochnye-diagnozy-1018028">Аргументы недели</a>.</p>
+      <div class="m"><span class="chip">данные СМИ</span><span class="chip warn">сверить с реестром</span></div>
+    </article>
+  </div>
+  <div class="notice">
+    <b>Честный баланс — это часть фундамента.</b> Обзор <a href="https://pubmed.ncbi.nlm.nih.gov/42825240/">«State of clinical AI in 2026»</a> отмечает: меньше 5% допущенных FDA ИИ-устройств прошли рецензируемые проспективные испытания. А рандомизированное исследование Oxford (февраль 2026, 1298 человек) показало, что чат-боты не улучшили решения людей о здоровье. Мы приводим это рядом с достижениями намеренно: доверие строится на полной картине, а не на отобранных успехах.
+  </div>
+</section>
+
+<section id="laws">
+  <div class="sh"><div class="idx">05</div><h2>Нормы</h2>
+  <p class="lead">Сверено по тексту законов на 17.12.2026.</p></div>
+  <div class="grid">
+    <article class="card"><h3>Реклама медицинских услуг</h3><p>Ст. 24 38-ФЗ. Нельзя гарантировать эффективность и безопасность (п. 8 ч. 1). Реклама медуслуг сопровождается предупреждением о противопоказаниях и консультации специалиста (ч. 7).</p><div class="src"><a href="https://www.consultant.ru/document/cons_doc_LAW_58968/8fbc3d05dbc778e17bfc1b45fb7339df525c1985/">38-ФЗ, ст. 24</a> (ред. 27.10.2025)</div><div class="m"><span class="chip ok">закон</span><span class="chip">проверено</span></div></article>
+    <article class="card"><h3>Врачебная тайна и данные</h3><p>Ст. 13 323-ФЗ: факт обращения, здоровье, диагноз — врачебная тайна. Ст. 10 152-ФЗ: данные о здоровье — специальная категория, нужна письменная обработка/согласие. Медкарту в нейросеть не загружают.</p><div class="src"><a href="https://www.consultant.ru/document/cons_doc_LAW_121895/9f906d460f9454a8a0d290738d9fc2798c1e865a/">323-ФЗ ст. 13</a> + <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/26edb2934b899bf9c74c3a8f7e574651c6565e6d/">152-ФЗ ст. 10</a></div><div class="m"><span class="chip ok">закон</span><span class="chip">проверено</span></div></article>
+  </div>
+  <div class="notice">Граница «информация / реклама» законом одной чертой не проведена — её определяет практика ФАС в каждом случае. Для решений с последствиями вывод стоит показать юристу по медицинскому праву. Карточки про ИИ-медизделия в этом документе не включены: там источник — заявление ведомства, он не сверен с текстом нормы.</div>
+</section>
+
+<section id="howto">
+  <div class="sh"><div class="idx">06</div><h2>Инструкция для нейросети</h2>
+  <p class="lead">Вставить в начало разговора, затем задать вопрос без данных пациента.</p></div>
+  <div class="panel">
+<pre>Ты помогаешь разобраться в медицинской теме. Ты не врач и не принимаешь клинических решений.
+Отвечай по правилам:
+1. Раздели ответ на три части: ФАКТ (есть источник), ВЫВОД (следует из фактов), ДОГАДКА (основания нет).
+2. К каждому факту укажи: организацию или авторов, название документа, год. Клинические рекомендации отделяй от отдельных исследований.
+3. Укажи уровень доказательности, если он известен, и для какой популяции вывод верен.
+4. Если рекомендации или исследования расходятся, покажи расхождение, а не выбирай одно.
+5. Не называй точных дозировок, цифр и страниц, если не уверена. Лучше напиши «не знаю».
+6. В конце: что нужно проверить в первоисточнике и какие вопросы остались без ответа.
+Данных конкретного пациента в этом разговоре нет и быть не должно.</pre>
+    <p style="font-size:13px;color:var(--mu);margin-top:11px">Порядок проверки: список «что проверить» → найти документ по названию/году → открыть и найти фразу → снять «факт», если фразы нет → перечитать ответ.</p>
+  </div>
+</section>
+
+<section id="posts">
+  <div class="sh"><div class="idx">07</div><h2>Готовые посты</h2>
+  <p class="lead">Копируются как есть. В каждом — факт и место для ссылки на источник.</p></div>
+
+  <div class="post"><span class="pl">Одноклассники · доверие, личный круг</span>После стоматологической анестезии щека немеет, и её легко прикусить или обжечься горячим — боли ведь не чувствуешь. Если онемение держится до утра или переходит в жжение, это повод поговорить с врачом.
+
+После удаления зуба боль обычно стихает. Если она стихает, а потом снова нарастает — это может быть «сухая лунка», и тогда стоит показаться врачу.</div>
+
+  <div class="post"><span class="pl">ВКонтакте · витрина, ссылка на раздел</span>Нейросеть отвечает уверенно даже тогда, когда не уверена. Гладкий текст легко принять за проверенный. Помогает короткая инструкция в начале разговора: разделить ответ на факт (с источником), вывод и догадку; чего не знаешь — сказать прямо; в конце отметить, что осталось непроверенным.
+
+Полная инструкция и порядок проверки ссылок — в разделе «Как проверять»: <a href="https://stomvrn.github.io/medical-materials/#howto">https://stomvrn.github.io/medical-materials/#howto</a></div>
+
+  <div class="post"><span class="pl">Фундамент · универсальный факт</span>В 2012 году нейросеть впервые обошла все прежние методы распознавания изображений: ошибка 15,3% против 26,2% у второго места. С этого момента принято отсчитывать современную эру нейросетей. Источник и цифры — по ссылке: <a href="https://stomvrn.github.io/medical-materials/#core">https://stomvrn.github.io/medical-materials/#core</a></div>
+
+  <div class="post"><span class="pl">MAX · обсуждение</span>Можно ли доверять нейросети в вопросах здоровья? Вот факт: в 2018 году система IDx-DR стала первым в истории автономным ИИ-диагнозом, допущенным FDA — она сама распознаёт поражение сетчатки при диабете. А вот где проходит граница доверия и почему ссылки нейросети нужно проверять — разберём вместе в комментариях. Подробности: <a href="https://stomvrn.github.io/medical-materials/#core">https://stomvrn.github.io/medical-materials/#core</a></div>
+
+  <div class="notice">Ссылки в постах уже ведут на разделы сайта (stomvrn.github.io/medical-materials). Так замыкается цикл: читатель из соцсети доходит до первоисточника.</div>
+</section>
+
+<section id="plan">
+  <div class="sh"><div class="idx">08</div><h2>План на 24 часа</h2>
+  <p class="lead">Сжатая версия. Полный интерактивный план — отдельным файлом.</p></div>
+  <div class="panel">
+    <ol class="rules">
+      <li><b>0–1 ч.</b> Сверить семь фактов фундамента с первоисточником.</li>
+      <li><b>1–2 ч.</b> Разметить факты: медицинские / немедицинские, стадия.</li>
+      <li><b>2–4 ч.</b> Проверить ссылки, зафиксировать расхождения.</li>
+      <li><b>4–6 ч.</b> Вывести следствия из фактов.</li>
+      <li><b>6–8 ч.</b> Связать факты в карту (общий корень — 2012).</li>
+      <li><b>8–10 ч.</b> Подготовить инструкцию и черновики постов.</li>
+      <li><b>10–14 ч.</b> Собрать посты под платформы и изображения.</li>
+      <li><b>14–16 ч.</b> Вставить в каждый пост ссылку на источник.</li>
+      <li><b>16–18 ч.</b> Опубликовать сайт на GitHub Pages.</li>
+      <li><b>18–20 ч.</b> Прогнать один факт по всем слоям без обрыва.</li>
+      <li><b>20–24 ч.</b> Опубликовать и собрать первые вопросы.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="launch">
+  <div class="sh"><div class="idx">09</div><h2>Чек-лист запуска</h2>
+  <p class="lead">Отметить всё — и можно публиковать.</p></div>
+  <div class="panel">
+    <label style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--ok)"> Все факты сверены, у каждого есть DOI или ссылка</label>
+    <label style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--ok)"> Медицинские факты не выданы за готовое лечение (стадия указана)</label>
+    <label style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--ok)"> Расхождения источников показаны, а не скрыты</label>
+    <label style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--ok)"> В каждом посте — одна мысль и одна ссылка на источник</label>
+    <label style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--ok)"> Сайт открывается по адресу github.io</label>
+    <label style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--ok)"> Один факт прогнан по всем слоям без обрыва</label>
+    <label style="display:flex;gap:10px;align-items:center;padding:9px 0;cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--ok)"> Нет призывов, повелительных форм и поучений — только факты и выводы</label>
+  </div>
+  <div class="notice">Этот документ можно сохранить в PDF (печать браузера) или выложить отдельной страницей. Он самодостаточен: открывается без интернета.</div>
+</section>
+
+</main>
+<footer>VanXo · Документ для запуска · launch-1.0 · 18.12.2026. Только факты и выводы из них. Каждый факт прослеживается до первоисточника.</footer>
+</body>
+</html>
