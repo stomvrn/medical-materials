@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stomvrn.github.io/medical-materials/sitemap.xml
